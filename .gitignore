@@ -1,0 +1,13 @@
+# Personal settings and data: never in git
+coaching.json
+coach-state.json
+coach-live.json
+coach-command*.json
+scorecard_baseline.json
+next-workout.txt
+*.flag
+capture/
+workouts/
+heart/
+listener.log
+__pycache__/
