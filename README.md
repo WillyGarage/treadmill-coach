@@ -2,9 +2,9 @@
 
 ![The coach's screen during a simulated jog](docs/coach-screen.jpg)
 
-I have a Horizon 7.0AT folding treadmill. A laptop across the room listens to it and to a Polar H10 chest strap over Bluetooth, and changes the belt speed to keep a jog at the right effort. I press start and jog.
+I have a Horizon 7.0AT folding treadmill. A laptop across the room listens to it and to a Polar H10 chest strap over Bluetooth, and changes the belt speed to keep a jog at the right effort.
 
-When I say "we" I mean me and Claude Code. I run on it and say what felt wrong, and Claude writes the code and studies the recordings.
+I built it with Claude Code and tuned it over several weeks of my own jogs.
 
 It's a hobby project built around one treadmill, one laptop and one person. It isn't medical advice, and my own heart data isn't in the repo: every heart number here is a made-up example.
 
@@ -23,7 +23,7 @@ The laptop shows heart rate, target, speed and what's coming next, in numbers bi
 
 There are two loops. The inner one nudges the belt speed to hold a target heart rate. The outer one moves that target, using a number called alpha1.
 
-Alpha1 comes from the tiny variations in time between heartbeats. It drops as exercise gets harder, and around 0.75 is commonly used as the edge of easy effort. We aim for 0.85, a little on the easy side. It's a noisy number, so most of the work has been in not overreacting to it.
+Alpha1 comes from the tiny variations in time between heartbeats. It drops as exercise gets harder, and around 0.75 is commonly used as the edge of easy effort. We aim for 0.85, a little on the easy side. It's a noisy number, so most of the work is in smoothing it without falling behind.
 
 ## Safety
 
@@ -32,13 +32,13 @@ Alpha1 comes from the tiny variations in time between heartbeats. It drops as ex
 - The coach never starts or stops the belt, and it won't send a speed over 8 mph or an incline over 15%.
 - Pressing stop on the treadmill ends the coaching.
 
-## What went wrong
+## What the early versions taught
 
-- One noisy reading slowed me from 4 mph to 3 for no reason.
-- A five-minute pause ended the coaching, and the screen said it wasn't recording.
-- A 17-second Bluetooth dropout at minute 28 made it think a new jog had started. It went back to the warm-up speed in the middle of a climb, and I had to stop the belt.
+- **Never act on one reading.** A single noisy one used to drop the belt from 4 mph to 3.
+- **A pause isn't the end.** The coach now waits out a long pause and picks up where it was.
+- **A dropped connection isn't a new jog.** After a Bluetooth dropout it holds everything as it was and carries on when the link comes back.
 
-After a few of these I asked for a system that only gets better. Now every change is tested on past jogs and a simulated runner first, and it won't install if any score gets worse. (The past jogs aren't included, so the check here uses the simulated runner.)
+I wanted a system that only gets better, so every change is tested on past jogs and a simulated runner first, and it won't install if any score gets worse. (The past jogs aren't included, so the check here uses the simulated runner.)
 
 ## What's in the repo
 
